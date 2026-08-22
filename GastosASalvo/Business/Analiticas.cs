@@ -16,7 +16,7 @@ namespace GastosASalvo.Business
         public static Gasto? ObtenerGastoMasGrande(DateTime fechaInicio, DateTime fechaFin)
         {
             return BaseDatosMemoria.Gastos
-                .Where(g => g.Fecha >= fechaInicio && g.Fecha <= fechaFin)
+                .Where(g => g.Fecha.Date >= fechaInicio.Date && g.Fecha.Date <= fechaFin.Date)
                 .OrderByDescending(g => g.Cantidad)
                 .FirstOrDefault();
         }
