@@ -3,7 +3,7 @@ using System.Linq;
 
 namespace GastosASalvo.Business
 {
-    public static class ConsultasGastos
+    public static class Analiticas
     {
         public static IEnumerable<Gasto> ObtenerTop10Gastos()
         {
