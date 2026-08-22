@@ -20,5 +20,17 @@ namespace GastosASalvo.Business
                 .OrderByDescending(g => g.Cantidad)
                 .FirstOrDefault();
         }
+
+        public static double Promedio(Categoria? categoria)
+        {
+            var gastos = BaseDatosMemoria.Gastos.AsEnumerable();
+
+            if (categoria.HasValue)
+            {
+                gastos = gastos.Where(g => g.Categorias.Contains(categoria.Value));
+            }
+
+            return gastos.Any() ? gastos.Average(g => g.Cantidad) : 0;
+        }
     }
 }
